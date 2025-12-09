@@ -1,0 +1,315 @@
+/* [project]/styles/AssistantBar.css [app-client] (css) */
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #0f172a, #020617);
+}
+
+.assistant-wrapper {
+  -webkit-backdrop-filter: blur(16px);
+  background: #1119288c;
+  border: 1px solid #ffffff14;
+  border-radius: 18px;
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 18px 18px 16px;
+  box-shadow: 0 20px 50px #00000080;
+}
+
+.top-row {
+  color: #cbd5f5;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 14px;
+  display: flex;
+}
+
+.upgrade {
+  opacity: .9;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  display: flex;
+}
+
+.powered {
+  opacity: .7;
+  align-items: center;
+  gap: 6px;
+  display: flex;
+}
+
+.input-box {
+  -webkit-backdrop-filter: blur(10px);
+  background: #ffffff0f;
+  border: 1px solid #ffffff14;
+  border-radius: 16px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  display: flex;
+}
+
+.plus-btn {
+  color: #94a3b8;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 20px;
+}
+
+.prompt-input {
+  color: #e5e7eb;
+  background: none;
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 15px;
+}
+
+.prompt-input::placeholder {
+  color: #64748b;
+}
+
+.icon-group {
+  gap: 8px;
+  display: flex;
+}
+
+.icon-btn {
+  color: #cbd5f5;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 18px;
+}
+
+.send-btn {
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, #7c3aed, #3b82f6);
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+  box-shadow: 0 10px 30px #7c3aed73;
+}
+
+.chip-row {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  display: flex;
+}
+
+.chip {
+  color: #e5e7eb;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  background: #ffffff14;
+  border: 1px solid #ffffff0f;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all .2s;
+}
+
+.chip:hover {
+  background: #ffffff26;
+  transform: translateY(-1px);
+}
+
+.chip.more {
+  padding: 8px 12px;
+}
+
+/* [project]/styles/NixitoHero.css [app-client] (css) */
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+body {
+  color: #e5e7eb;
+  background: linear-gradient(135deg, #020617, #020617);
+}
+
+.nixito-wrapper {
+  max-width: 1100px;
+}
+
+.topbar {
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 9999;
+  background: #020617d9;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  width: 100vw;
+  height: 56px;
+  padding: 0 24px;
+  display: grid;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.logo {
+  color: #e5e7eb;
+  align-items: center;
+  gap: 6px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+  display: flex;
+}
+
+.center-title {
+  color: #e5e7eb;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+  position: absolute;
+  left: 50%;
+}
+
+.upgrade-btn {
+  color: #fff;
+  cursor: pointer;
+  background: #0f172a;
+  border: none;
+  border-radius: 22px;
+  justify-self: end;
+  padding: 7px 14px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-size: 13px;
+}
+
+.hero-content {
+  text-align: left;
+  margin-top: 50px;
+  position: relative;
+}
+
+.hero-content h1 {
+  color: #f8fafc;
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.bot-section {
+  text-align: center;
+  position: absolute;
+  top: 10px;
+  right: 0;
+}
+
+.bot {
+  background: #ffffff0a;
+  border: 1px solid #ffffff0f;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 20px 50px #0009;
+}
+
+.bot img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.speech-bubble {
+  color: #e5e7eb;
+  background: #ffffff0f;
+  border: 1px solid #ffffff14;
+  border-radius: 14px;
+  padding: 6px 12px;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-size: 12px;
+  box-shadow: 0 10px 25px #0009;
+}
+
+.cards-row {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+  display: grid;
+}
+
+.card {
+  background: #ffffff0a;
+  border: 1px solid #ffffff0f;
+  border-radius: 22px;
+  padding: 12px;
+  transition: all .25s;
+  box-shadow: 0 30px 80px #0009;
+}
+
+.card-center {
+  min-height: 300px;
+  transform: translateY(10px);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 40px 120px #7c3aed40;
+}
+
+.card h3 {
+  color: #e5e7eb;
+  margin: 14px 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.card p {
+  color: #64748b;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+  font-size: 13px;
+}
+
+.icon {
+  border-radius: 14px;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  display: grid;
+}
+
+.orange {
+  color: #fb923c;
+  background: #f9731626;
+}
+
+.slack {
+  color: #facc15;
+  background: #eab30826;
+}
+
+.blue {
+  color: #60a5fa;
+  background: #3b82f626;
+}
+
+@media (max-width: 900px) {
+  .cards-row {
+    grid-template-columns: 1fr;
+  }
+
+  .bot-section {
+    margin-top: 20px;
+    position: static;
+  }
+}
+
+/*# sourceMappingURL=styles_697ce011._.css.map*/
