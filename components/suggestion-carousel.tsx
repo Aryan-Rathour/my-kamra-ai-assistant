@@ -40,7 +40,7 @@ export default function SuggestionCarousel() {
   }
 
   return (
-    <div className="space-y-4 mb-12">
+    <div className="space-y-4 mb-12 p-4">
       <p className="text-muted-foreground text-sm">Popular searches</p>
 
       <div className="relative">

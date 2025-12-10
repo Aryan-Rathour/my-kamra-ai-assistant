@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import AssistantBar from "@/components/AssistantBar";
+import useMyKamraWS from "../../utils/useMyKamraWS";
 
 export default function ResultsPage() {
   const searchParams = useSearchParams();
@@ -10,67 +11,53 @@ export default function ResultsPage() {
 
   const [messages, setMessages] = useState([]);
 
+  // Callback to handle incoming WebSocket messages
+  const handleWSMessage = useCallback((wsData) => {
+    if (wsData.type === "final" && wsData.results) {
+      // For final results with properties
+      setMessages(prev => [
+        ...prev,
+        {
+          sender: "ai",
+          type: wsData.type,
+          text: wsData.message,
+          results: wsData.results.results
+        }
+      ]);
+    } else {
+      // Other messages (Thinking, intermediate, Searching, error)
+      setMessages(prev => [
+        ...prev,
+        {
+          sender: "ai",
+          type: wsData.type || "message",
+          text: wsData.message
+        }
+      ]);
+    }
+  }, []);
+
+  // WebSocket hook
+  const { sendMessage, connected } = useMyKamraWS(handleWSMessage);
+
+  // Send user message once WS is connected
   useEffect(() => {
-    // Step 1 - user message
-    setMessages([{ sender: "user", text: userMessage }]);
+    if (userMessage && connected) {
+      // Add user message to state
+      setMessages([{ sender: "user", text: userMessage }]);
 
-    // Step 2 - AI thinking
-    setTimeout(() => {
-      setMessages((prev) => [
-        ...prev,
-        { sender: "ai", text: "🤖 MyKamra AI Assistant is thinking…" }
-      ]);
-    }, 800);
-
-    // Step 3 - AI intermediate
-    setTimeout(() => {
-      setMessages((prev) => [
-        ...prev,
-        {
-          sender: "ai",
-          text:
-            "🔍 Sure, let me search for apartments in Bangalore under a budget of ₹19,500."
-        }
-      ]);
-    }, 2000);
-
-    // Step 4 - AI searching
-    setTimeout(() => {
-      setMessages((prev) => [
-        ...prev,
-        { sender: "ai", text: "🏠 MyKamra AI Assistant is searching properties…" }
-      ]);
-    }, 3500);
-
-    // Step 5 - AI final results
-    setTimeout(() => {
-      setMessages((prev) => [
-        ...prev,
-        {
-          sender: "ai",
-          text: "Here are the properties I found:",
-          results: [
-            {
-              id: 1,
-              title: "Spacious 2BHK Flat in HSR Layout",
-              price: "₹18,500 / month",
-              location: "HSR Layout, Bangalore"
-            },
-            {
-              id: 2,
-              title: "Modern 1BHK near Electronic City",
-              price: "₹19,000 / month",
-              location: "Electronic City, Bangalore"
-            }
-          ]
-        }
-      ]);
-    }, 5000);
-  }, [userMessage]);
+      // Send WS payload
+      sendMessage({
+        context: "",
+        message: userMessage,
+        model: "openrouter",
+        submodel: "nvidia/nemotron-nano-12b-v2-vl:free",
+      });
+    }
+  }, [userMessage, connected, sendMessage]);
 
   return (
     <div className="min-h-screen bg-black text-white flex flex-col items-center">
-      
       {/* Messages scrollable */}
       <div className="flex-1 overflow-y-auto w-full flex justify-center">
         <div className="w-full max-w-5xl p-4 flex flex-col gap-4">
@@ -86,8 +73,13 @@ export default function ResultsPage() {
                     : "bg-white/10 text-white rounded-bl-none"
                 }`}
               >
+                {/* AI message types */}
+                {msg.sender === "ai" && msg.type && (
+                  <span className="text-sm text-white/50 mr-2">{msg.type}</span>
+                )}
                 <p>{msg.text}</p>
 
+                {/* Render property results if available */}
                 {msg.results && (
                   <div className="mt-3 grid grid-cols-1 gap-3">
                     {msg.results.map((item) => (
@@ -95,15 +87,26 @@ export default function ResultsPage() {
                         key={item.id}
                         className="bg-white/5 border border-white/10 rounded-2xl p-4 shadow-md hover:bg-white/10 transition"
                       >
-                        <h3 className="text-lg font-semibold mb-1">
-                          {item.title}
-                        </h3>
+                        <h3 className="text-lg font-semibold mb-1">{item.title}</h3>
+                        <p className="text-sm text-white/70 mb-1">{item.address}</p>
                         <p className="text-sm text-white/70 mb-1">
-                          {item.location}
+                          BHK: {item.bhk} | Rent: ₹{item.rent} | Deposit: ₹{item.deposit}
                         </p>
                         <span className="text-purple-400 font-semibold">
-                          {item.price}
+                          Furnished: {item.furnished} | Rating: {item.rating}
                         </span>
+                        {item.images && (
+                          <div className="flex gap-2 mt-2 overflow-x-auto">
+                            {item.images.map((img, idx) => (
+                              <img
+                                key={idx}
+                                src={img}
+                                alt={item.title}
+                                className="w-24 h-24 object-cover rounded-lg"
+                              />
+                            ))}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -116,11 +119,10 @@ export default function ResultsPage() {
 
       {/* Input bar always visible at bottom */}
       <div className="sticky bottom-0 w-full flex justify-center bg-black">
-        <div className="w-full ">
+        <div className="w-full">
           <AssistantBar />
         </div>
       </div>
-
     </div>
   );
 }

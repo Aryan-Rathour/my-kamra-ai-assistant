@@ -1,17 +1,24 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "../styles/AssistantBar.css";
 import { BookOpen, MoreHorizontal, Users, Video } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import SuggestionCarousel from "./suggestion-carousel";
 
 export default function AssistantBar() {
 
   const [prompt, setPrompt] = useState("");
 
+  
   const router = useRouter()
   const handleSend = () => {
     if (!prompt.trim()) return;
     router.push(`/result?message=${encodeURIComponent(prompt)}`)
+  };
+
+  const handleKeyDown = (e)=>{
+    if(e.key == "Enter"){
+      handleSend();
+    }
   }
   return (
     <>
@@ -34,12 +41,13 @@ export default function AssistantBar() {
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             className="prompt-input"
+            onKeyDown={handleKeyDown}
             placeholder='Example : “Explain quantum computing in simple terms”'
           />
 
           <div className="icon-group">
             <button className="icon-btn">🎤</button>
-            <button className="send-btn" onClick={handleSend}>➤</button>
+            <button className="send-btn"  onClick={handleSend}>➤</button>
           </div>
         </div>
 
