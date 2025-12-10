@@ -1,17 +1,30 @@
 import React from "react";
 import "../styles/NixitoHero.css";
 import Image from "next/image";
+import Link from "next/link"
 
 export default function NixitoHero() {
   return (
     <div className="nixito-wrapper">
       {/* Top Bar */}
       <div className="topbar">
-        <div className="logo">
+        <div className="logo hidden md:flex">
           ⚙️ <span>Assistant v2.6</span>
         </div>
 
-        <div className="center-title">Daily Nixito</div>
+        <Link href="https://www.mykamra.in" className="flex items-center flex-shrink-0 gap-2 center-title ">
+          <span className="text-xl font-bold text-primary">
+            <img
+              src="/images/app_logo.png"
+              alt="RentEverything Logo"
+              className="h-8 w-auto"
+            />
+          </span>
+          <span className="text-2xl font-semibold tracking-wide bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent font-[Poppins]">
+            MyKamra
+          </span>
+
+        </Link>
 
         <button className="upgrade-btn">✨ Upgrade</button>
       </div>
@@ -29,8 +42,8 @@ export default function NixitoHero() {
             Need a boost?
           </div>
           <div className="bot">
-  <img src="/chatbotlogo.gif" alt="Bot" />
-</div>
+            <img src="/chatbotlogo.gif" alt="Bot" />
+          </div>
 
         </div>
       </div>

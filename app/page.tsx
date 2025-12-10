@@ -4,7 +4,9 @@ import SuggestionCarousel from "@/components/suggestion-carousel"
 import ActionButtons from "@/components/action-buttons"
 import ChatPreview from "@/components/chat-preview"
 import FeatureCards from "@/components/feature-cards"
-import Footer from "@/components/footer"
+import {Footer} from "@/components/footer"
+import { MobileBottomNav } from "@/components/mobile-bottom-nav"
+import { Toaster } from "@/components/toaster"
 
 export default function HomePage() {
   return (
@@ -19,14 +21,21 @@ export default function HomePage() {
       {/* Content */}
       <div className="relative z-10">
         <HeroSection />
-        <div className="px-4 md:px-8 py-12">
+        {/* <div className="px-4 md:px-8 py-12">
           <SuggestionCarousel />
           <ActionButtons />
-        </div>
+        </div> */}
         <ChatPreview />
         <FeatureCards />
-        <Footer />
+ 
+          <Footer />
+              <MobileBottomNav />
+         
+      
+
+            
       </div>
+             <Toaster />
     </main>
   )
 }

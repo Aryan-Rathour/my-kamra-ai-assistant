@@ -9,6 +9,16 @@ const suggestions = [
   "Electricity bill help",
   "Find PG near Gomti Nagar",
   "Search electricians nearby",
+  "Search electricians nearby",
+  "Search electricians nearby",
+  "Search electricians nearby",
+  "Search electricians nearby",
+  "Search electricians nearby",
+  "Search electricians nearby",
+  "Search electricians nearby",
+  "Search electricians nearby",
+  "Search electricians nearby",
+  "Search electricians nearby",
 ]
 
 export default function SuggestionCarousel() {
