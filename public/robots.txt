@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://mykamra.in
+
+# Sitemaps
+Sitemap: https://mykamra.in/sitemap.xml
